@@ -48,5 +48,5 @@ outputs:
     description: 'Whether the topic was newly created ("true") or already existed ("false")'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
