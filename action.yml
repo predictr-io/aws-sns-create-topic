@@ -1,0 +1,52 @@
+name: 'AWS SNS Create Topic'
+description: 'Create AWS SNS topics with support for standard and FIFO topics'
+author: 'predictr-io'
+
+branding:
+  icon: 'plus-square'
+  color: 'orange'
+
+inputs:
+  # Required parameters
+  topic-name:
+    description: 'SNS topic name (must end with .fifo for FIFO topics)'
+    required: true
+
+  # Optional parameters
+  topic-type:
+    description: 'Topic type: "standard" or "fifo" (default: "standard")'
+    required: false
+    default: 'standard'
+
+  skip-if-exists:
+    description: 'If "true", succeed without error if topic already exists (default: "false")'
+    required: false
+    default: 'false'
+
+  display-name:
+    description: 'Human-readable name for the topic'
+    required: false
+
+  content-based-deduplication:
+    description: 'Enable content-based deduplication for FIFO topics (default: "false")'
+    required: false
+    default: 'false'
+
+  tags:
+    description: 'Topic tags as JSON object (e.g., {"Environment": "production", "Team": "backend"})'
+    required: false
+
+  kms-master-key-id:
+    description: 'AWS KMS master key ID for server-side encryption'
+    required: false
+
+outputs:
+  topic-arn:
+    description: 'ARN of the created SNS topic'
+
+  created:
+    description: 'Whether the topic was newly created ("true") or already existed ("false")'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
